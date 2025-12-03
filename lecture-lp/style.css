@@ -1,0 +1,555 @@
+:root {
+    --bg-color: #050505;
+    --text-color: #e0e0e0;
+    --accent-gold: #d4af37;
+    --accent-gold-light: #fcf6ba;
+    --accent-gold-dark: #aa771c;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --font-serif: 'Noto Serif JP', serif;
+    --font-sans: 'Noto Sans JP', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-sans);
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+/* Background Overlay for Texture */
+.bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, #1a1f35 0%, #050505 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    background: rgba(5, 5, 5, 0.7);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.logo-sub {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--accent-gold);
+    margin-left: 0.5rem;
+    letter-spacing: 0.2em;
+}
+
+.nav {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav a {
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.nav a:hover {
+    color: #fff;
+}
+
+.btn-nav {
+    border: 1px solid var(--accent-gold);
+    padding: 0.5rem 1.5rem;
+    color: var(--accent-gold) !important;
+    border-radius: 2px;
+}
+
+.btn-nav:hover {
+    background: var(--accent-gold);
+    color: #000 !important;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10%;
+    position: relative;
+    overflow: hidden;
+    background-image: url('images/bg.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 5, 5, 0.85);
+    /* 画像を暗くしてテキストを読みやすく */
+    z-index: 0;
+}
+
+.hero-content {
+    max-width: 600px;
+    z-index: 2;
+}
+
+.hero-date {
+    color: var(--accent-gold);
+    font-family: var(--font-serif);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.hero-title {
+    font-size: 4rem;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(to right, #fff, #aaa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: #888;
+    margin-bottom: 3rem;
+    letter-spacing: 0.05em;
+}
+
+.hero-location {
+    margin-bottom: 3rem;
+    font-size: 0.9rem;
+    color: #ccc;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Buttons */
+.btn-primary {
+    display: inline-block;
+    padding: 1rem 3rem;
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+    color: #000;
+    font-weight: 600;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: 0.5s;
+}
+
+.btn-primary:hover::after {
+    left: 100%;
+}
+
+.btn-secondary {
+    display: inline-block;
+    padding: 1rem 3rem;
+    border: 1px solid #fff;
+    color: #fff;
+    font-weight: 500;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+}
+
+.btn-secondary:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* Hero Visual (Orb) */
+.hero-visual {
+    position: absolute;
+    right: -10%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 800px;
+    height: 800px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.glowing-orb {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, rgba(5, 5, 5, 0) 70%);
+    border-radius: 50%;
+    animation: pulse 4s infinite ease-in-out;
+    position: relative;
+}
+
+.glowing-orb::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 60%;
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: 50%;
+    animation: spin 20s linear infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* Sections */
+.section {
+    padding: 8rem 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 5rem;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--accent-gold);
+    margin-bottom: 0.5rem;
+}
+
+.section-desc {
+    font-size: 0.9rem;
+    color: #666;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+/* About */
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.lead-text {
+    font-size: 1.2rem;
+    line-height: 2.2;
+    font-family: var(--font-serif);
+}
+
+/* Speaker */
+.speaker-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.speaker-image {
+    flex: 1;
+    position: relative;
+}
+
+.speaker-photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--glass-border);
+    position: relative;
+    z-index: 1;
+    filter: grayscale(20%) contrast(110%);
+    /* 写真の雰囲気をサイトに合わせる */
+    transition: filter 0.3s ease;
+}
+
+.speaker-photo:hover {
+    filter: grayscale(0%) contrast(100%);
+}
+
+.speaker-image::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: -20px;
+    bottom: -20px;
+    border: 1px solid var(--accent-gold);
+    z-index: 0;
+}
+
+.speaker-info {
+    flex: 1.2;
+}
+
+.speaker-name {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 1rem;
+    display: inline-block;
+}
+
+.speaker-title {
+    font-size: 1rem;
+    color: var(--accent-gold);
+    margin-left: 1rem;
+    font-weight: 400;
+}
+
+.speaker-bio {
+    color: #aaa;
+    margin-bottom: 2rem;
+}
+
+/* Details */
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.detail-item {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 3rem;
+    text-align: center;
+}
+
+.detail-item h4 {
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+/* Tickets */
+.ticket-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 900px;
+    margin: 0 auto;
+    align-items: center;
+}
+
+.ticket-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 3rem 2rem;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.ticket-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-gold);
+}
+
+.ticket-card.vip {
+    background: linear-gradient(145deg, rgba(212, 175, 55, 0.1), rgba(0, 0, 0, 0.8));
+    border: 1px solid var(--accent-gold);
+    transform: scale(1.05);
+    position: relative;
+}
+
+.ticket-card.vip:hover {
+    transform: scale(1.05) translateY(-10px);
+}
+
+.vip-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent-gold);
+    color: #000;
+    padding: 0.3rem 1.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.card-header {
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 2rem;
+}
+
+.ticket-card h4 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.price {
+    font-size: 2rem;
+    font-family: var(--font-serif);
+}
+
+.ticket-card.vip .price {
+    color: var(--accent-gold);
+    font-size: 2.5rem;
+}
+
+.card-body ul {
+    list-style: none;
+    margin-bottom: 2.5rem;
+    text-align: left;
+    padding: 0 1rem;
+}
+
+.card-body li {
+    margin-bottom: 1rem;
+    color: #ccc;
+    display: flex;
+    align-items: center;
+}
+
+.card-body li::before {
+    content: '•';
+    color: var(--accent-gold);
+    margin-right: 0.5rem;
+}
+
+/* Footer */
+.footer {
+    padding: 3rem 0;
+    text-align: center;
+    border-top: 1px solid var(--glass-border);
+    margin-top: 5rem;
+    color: #666;
+    font-size: 0.8rem;
+}
+
+/* Animation Classes */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding-top: 5rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-visual {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0.3;
+        width: 100%;
+        right: auto;
+    }
+
+    .speaker-wrapper {
+        flex-direction: column;
+    }
+
+    .details-grid,
+    .ticket-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-card.vip {
+        transform: scale(1);
+    }
+}
