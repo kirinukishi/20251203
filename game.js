@@ -69,6 +69,41 @@ document.getElementById('startBtn').addEventListener('click', startGame);
 document.getElementById('restartBtn').addEventListener('click', startGame);
 document.getElementById('playAgainBtn').addEventListener('click', startGame);
 
+// Touch & Mouse Control
+canvas.addEventListener('touchmove', touchHandler, { passive: false });
+canvas.addEventListener('touchstart', touchHandler, { passive: false });
+canvas.addEventListener('mousemove', mouseHandler);
+
+function touchHandler(e) {
+    if (!gameRunning) return;
+    e.preventDefault(); // スクロール防止
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const touchX = (e.touches[0].clientX - rect.left) * scaleX;
+
+    paddle.x = touchX - paddle.width / 2;
+    clampPaddle();
+}
+
+function mouseHandler(e) {
+    if (!gameRunning) return;
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const mouseX = (e.clientX - rect.left) * scaleX;
+
+    paddle.x = mouseX - paddle.width / 2;
+    clampPaddle();
+}
+
+function clampPaddle() {
+    if (paddle.x < 0) {
+        paddle.x = 0;
+    }
+    if (paddle.x + paddle.width > canvas.width) {
+        paddle.x = canvas.width - paddle.width;
+    }
+}
+
 function keyDownHandler(e) {
     if (e.key === 'Right' || e.key === 'ArrowRight') {
         paddle.dx = paddle.speed;
@@ -194,13 +229,7 @@ function drawParticles() {
 // Game Logic
 function movePaddle() {
     paddle.x += paddle.dx;
-
-    if (paddle.x < 0) {
-        paddle.x = 0;
-    }
-    if (paddle.x + paddle.width > canvas.width) {
-        paddle.x = canvas.width - paddle.width;
-    }
+    clampPaddle();
 }
 
 function collisionDetection() {
